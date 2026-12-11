@@ -12,7 +12,7 @@ Dr. Eleanor Thorne sat across from me, perfectly balanced despite the violent sh
 
 "Give me a heading and a speed, Dr. Finch," she said coolly.
 
-"Two-hundred and seventy-five degrees. Due west," I replied, tracing a frantic arc on the map. "We need to increase speed to forty-five miles per hour. If we drop below forty, the trailing edge of the cleavage furrow will catch our rear axle."
+"Two hundred and seventy-five degrees. Due west," I replied, tracing a frantic arc on the map. "We need to increase speed to forty-five miles per hour. If we drop below forty, the trailing edge of the cleavage furrow will catch our rear axle."
 
 Thorne didn't question the biology. She grabbed a rubber-coated analog handset connected to the driver's compartment. "Captain Keller. Heading two-seven-five. Accelerate to forty-five miles per hour."
 
@@ -30,7 +30,9 @@ The universe was being sliced with a microscopic blade, and we were trying to ba
 
 I pulled away from the viewing slit, my breath coming fast. The claustrophobia of the armored carrier and the vast, unfeeling cruelty of the cosmos outside were suffocating me. I closed my eyes, trying to focus on the rhythmic ticking of the stopwatch in my hand, but the sound only pulled me backward.
 
-Boston. 2000.
+---
+
+*Boston, 2000.*
 
 It was a suffocatingly hot July night. I was thirteen years old, sitting on the sloping slate roof of the Finch estate, my knees pulled to my chest. Next to me was Julian, adjusting the brass focus dials of his prized possession: a Celestron refracting telescope he had smuggled over the fence.
 
@@ -56,13 +58,15 @@ He climbed out onto the roof. He didn't look at me. He looked at the telescope. 
 
 He grabbed my arm, his grip bruising my skin, and dragged me back inside. I never looked through a telescope again.
 
+---
+
 "Finch!"
 
 Thorne’s sharp voice dragged me out of the memory. The Stryker was vibrating violently, the suspension screaming as we tore across the uneven desert floor at fifty miles per hour.
 
 "The math, Doctor!" Thorne demanded, pointing at the map. "The telemetry from Stryker Two says the magnetic interference is spiking. The safe zone is narrowing!"
 
-I looked down at the map. My hands were shaking. I forced my mind back to the mechanics of Anaphase B. As the cell elongates, the contractile ring doesn't just pull tight; the micro-tubules in the center begin to overlap and slide past each other, creating intense, localized friction.
+I looked down at the map. My hands were shaking. I forced my mind back to the mechanics of Anaphase B. As the cell elongates, the contractile ring doesn't just pull tight; the microtubules in the center begin to overlap and slide past each other, creating intense, localized friction.
 
 "The node isn't just moving, it's shrinking!" I yelled, frantically recalculating the spatial area of the zero-tension pocket. "As the poles push apart, the equatorial plane gets thinner! The safe zone was two miles wide when we started. It’s less than half a mile wide now, and closing!"
 

@@ -6,12 +6,12 @@ import NovelContent from '../components/NovelContent';
 
 // Define the maximum chapters for each novel to handle Next button
 const NOVELS = {
-  'echoes-of-the-grid': { title: 'Memories of the Blade', chapters: 20 },
-  'isolation': { title: 'Isolation: Predator in the Dark', chapters: 20 },
-  'the-day': { title: 'The Day the Women Died', chapters: 20 },
-  'liquidation': { title: 'Liquidation', chapters: 30 },
-  'atmospheric-pressure': { title: 'Pressure', chapters: 20 },
-  'cell-division': { title: 'Cell Division and the Universe', chapters: 20 },
+  'echoes-of-the-grid': { title: 'Memories of the Blade', titleKr: '칼의 기억', chapters: 20 },
+  'isolation': { title: 'Isolation: Predator in the Dark', titleKr: '아무것도 보이지 않는 곳', chapters: 20 },
+  'the-day': { title: 'The Day the Women Died', titleKr: '여자가 죽었다', chapters: 20 },
+  'liquidation': { title: 'Liquidation', titleKr: '벙커 문 열고 나온 부자들', chapters: 30 },
+  'atmospheric-pressure': { title: 'Pressure', titleKr: '기압: 가족 붕괴사', chapters: 20 },
+  'cell-division': { title: 'Cell Division and the Universe', titleKr: '세포분열과 우주', chapters: 20 },
 };
 
 const Reader = () => {
@@ -19,6 +19,12 @@ const Reader = () => {
   const navigate = useNavigate();
   const [fontSize, setFontSize] = useState(18);
   const [showToast, setShowToast] = useState(false);
+  const [lang, setLang] = useState(() => localStorage.getItem('novel_lang') || 'en');
+  const isKr = lang === 'kr';
+  const toggleLang = (nextLang) => {
+    setLang(nextLang);
+    localStorage.setItem('novel_lang', nextLang);
+  };
   
   const [content, setContent] = useState('');
   const [loading, setLoading] = useState(true);
@@ -40,7 +46,8 @@ const Reader = () => {
     
     // In production, GitHub Pages might need a base path, but since we are using Vite, 
     // files in public are served at root. However, for GitHub pages we use base path.
-    const fetchPath = `${import.meta.env.BASE_URL}novels/${id}/${currentChapter}.txt`;
+    const folder = isKr ? 'novels-kr' : 'novels';
+    const fetchPath = `${import.meta.env.BASE_URL}${folder}/${id}/${currentChapter}.txt`;
     
     fetch(fetchPath)
       .then(res => {
@@ -53,10 +60,10 @@ const Reader = () => {
       })
       .catch(err => {
         console.error(err);
-        setError('Failed to load chapter content.');
+        setError(isKr ? '회차 본문을 불러오지 못했습니다.' : 'Failed to load chapter content.');
         setLoading(false);
       });
-  }, [id, currentChapter]);
+  }, [id, currentChapter, isKr]);
 
   // Restore scroll position on load
   useEffect(() => {
@@ -118,11 +125,11 @@ const Reader = () => {
         {/* Left: Back button & Novel Title */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
           <Link to="/novels" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
-            <ArrowLeft size={16} /> Library
+            <ArrowLeft size={16} /> {isKr ? '서재' : 'Library'}
           </Link>
           <span style={{ opacity: 0.3 }}>|</span>
           <span style={{ fontSize: '0.9rem', color: '#ffffff', fontWeight: '600', maxWidth: '180px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {novelInfo ? novelInfo.title : 'Novel'}
+            {novelInfo ? (isKr ? novelInfo.titleKr : novelInfo.title) : 'Novel'}
           </span>
         </div>
 
@@ -178,14 +185,25 @@ const Reader = () => {
           </button>
         </div>
 
-        {/* Right: Bookmark & Font Size */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+        {/* Right: Language, Bookmark & Font Size */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', background: 'rgba(255, 255, 255, 0.05)', padding: '0.15rem', borderRadius: '14px', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+            <button
+              onClick={() => toggleLang('en')}
+              style={{ padding: '0.2rem 0.55rem', borderRadius: '12px', border: 'none', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 700, background: !isKr ? 'var(--accent-blue)' : 'transparent', color: !isKr ? '#050508' : 'var(--text-secondary)' }}
+            >EN</button>
+            <button
+              onClick={() => toggleLang('kr')}
+              style={{ padding: '0.2rem 0.55rem', borderRadius: '12px', border: 'none', cursor: 'pointer', fontSize: '0.72rem', fontWeight: 700, background: isKr ? 'var(--accent-blue)' : 'transparent', color: isKr ? '#050508' : 'var(--text-secondary)' }}
+            >KR</button>
+          </div>
+
           <button 
             onClick={handleBookmark}
-            title="Save reading position"
+            title={isKr ? '읽은 위치 저장' : 'Save reading position'}
             style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', background: 'var(--glass-bg)', border: '1px solid var(--glass-border)', color: 'var(--accent-blue)', padding: '0.4rem 0.8rem', borderRadius: '16px', cursor: 'pointer', fontWeight: '600', fontSize: '0.8rem' }}
           >
-            <Bookmark size={14} /> Bookmark
+            <Bookmark size={14} /> {isKr ? '북마크' : 'Bookmark'}
           </button>
           
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', background: 'rgba(255, 255, 255, 0.05)', padding: '0.2rem 0.5rem', borderRadius: '8px' }}>
@@ -219,7 +237,7 @@ const Reader = () => {
         ) : (
           <>
             <h1 style={{ fontSize: '0.95em', fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--text-secondary)', margin: '0 0 0.5rem 0', textAlign: 'center' }}>
-              {novelInfo ? novelInfo.title : 'Novel'}
+              {novelInfo ? (isKr ? novelInfo.titleKr : novelInfo.title) : 'Novel'}
             </h1>
             
             <NovelContent rawText={content} />
@@ -227,7 +245,7 @@ const Reader = () => {
             <div style={{ height: '100px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             </div>
             <p style={{ marginBottom: '1.5em', textAlign: 'center', color: 'var(--text-secondary)' }}>
-              You have reached the end of the chapter.
+              {isKr ? '이 화의 끝입니다.' : 'You have reached the end of the chapter.'}
             </p>
           </>
         )}

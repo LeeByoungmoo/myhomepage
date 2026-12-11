@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://your-github-username.github.io/novel-game-site/sitemap.xml
+Sitemap: https://leebyoungmoo.github.io/myhomepage/sitemap.xml
